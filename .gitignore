@@ -1,0 +1,27 @@
+# Local media/reference captures
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.aac
+
+# Analysis outputs and temporary captures
+_analysis/
+analysis/
+original-reconstruction/
+full-frame-audit/
+frames/
+hires/
+*.png
+*.jpg
+*.jpeg
+
+# Local/editor/system files
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+.env.*

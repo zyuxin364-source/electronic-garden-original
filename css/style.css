@@ -1,0 +1,42 @@
+:root { color-scheme: dark; font-family: "Arial Narrow", "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050706; }
+#camera { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+#hud { position: fixed; inset: 0; pointer-events: none; color: #f6fff8; }
+#scene-nav {
+  position: fixed; left: 50%; bottom: 16px; z-index: 20; display: flex; gap: 7px;
+  padding: 7px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
+  background: rgba(4,8,7,.68); backdrop-filter: blur(13px); transform: translateX(-50%);
+}
+#scene-nav button {
+  border: 0; border-radius: 999px; padding: 8px 12px; color: rgba(255,255,255,.55);
+  background: transparent; font: 600 9px/1 monospace; letter-spacing: .12em; cursor: pointer;
+}
+#scene-nav button.active { color: #07100c; background: #a8ffc5; box-shadow: 0 0 18px rgba(67,255,139,.35); }
+#boot {
+  position: fixed; top: 50%; left: 50%; z-index: 30; padding: 11px 18px; border-radius: 4px;
+  color: #9dffbd; background: rgba(3,8,5,.8); font: 11px monospace; letter-spacing: .18em;
+  transform: translate(-50%,-50%);
+}
+#help { position: fixed; right: 18px; bottom: 18px; z-index: 19; color: rgba(255,255,255,.32); font: 7px monospace; letter-spacing: .12em; }
+body.hide-controls #scene-nav, body.hide-controls #help { opacity: 0; pointer-events: none; }
+#scene-nav, #help { transition: opacity .25s ease; }
+.hud-brand { position: absolute; top: 22px; left: 26px; }
+.hud-brand b { display: block; font: 800 15px/1 monospace; letter-spacing: -.04em; color: var(--accent,#48e78b); }
+.hud-brand small { display: block; margin-top: 3px; font: 8px monospace; letter-spacing: .22em; opacity: .62; }
+.hud-status { position: absolute; top: 20px; right: 24px; display: grid; gap: 4px; justify-items: end; font: 8px monospace; letter-spacing: .12em; }
+.hud-status strong { padding: 6px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 99px; color: var(--accent,#77ffa8); background: rgba(0,0,0,.32); }
+.hud-legend { position: absolute; left: 26px; bottom: 72px; display: grid; gap: 8px; font: 8px monospace; letter-spacing: .11em; }
+.hud-legend span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: var(--accent,#72ff9e); box-shadow: 0 0 8px var(--accent,#72ff9e); }
+.hud-poem { position: absolute; left: 50%; bottom: 72px; padding: 8px 17px; border: 1px solid rgba(255,255,255,.1); border-radius: 99px; background: rgba(0,0,0,.38); font: italic 9px Georgia, serif; transform: translateX(-50%); }
+.hud-top-legend { position: absolute; top: 44px; left: 50%; display: flex; gap: 28px; font: 7px monospace; letter-spacing: .16em; transform: translateX(-50%); white-space: nowrap; }
+.hud-mode { position: absolute; left: 24px; bottom: 72px; padding: 8px 22px; border-radius: 99px; color: #171817; background: #fff; font: 700 8px monospace; letter-spacing: .18em; }
+.hud-title-center { position: absolute; top: 20px; left: 50%; font: 600 10px monospace; letter-spacing: .45em; transform: translateX(-50%); }
+.node-toggle { pointer-events: auto; position: absolute; top: 20px; right: 24px; border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 7px 12px; color: white; background: rgba(0,0,0,.4); font: 8px monospace; letter-spacing: .12em; cursor: pointer; }
+.node-label { position: absolute; left: 22px; bottom: 70px; font: 7px monospace; letter-spacing: .18em; opacity: .7; }
+@media (max-width: 780px) {
+  #scene-nav { width: calc(100vw - 20px); overflow-x: auto; justify-content: flex-start; }
+  #scene-nav button { flex: 0 0 auto; }
+  .hud-top-legend { top: 54px; gap: 9px; font-size: 6px; }
+}

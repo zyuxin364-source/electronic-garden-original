@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AQiU · 电子花园原型复刻</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="stage"></canvas>
+  <div id="hud"></div>
+  <nav id="scene-nav">
+    <button data-scene="first">01 初版花园</button>
+    <button data-scene="zen">02 渐变花园</button>
+    <button data-scene="celestial">03 星尘花海</button>
+    <button data-scene="node">04 节点爆发</button>
+    <button data-scene="spirit">05 灵感之手</button>
+  </nav>
+  <div id="help">1–5 切换场景 · H 隐藏控件 · D 自动演示</div>
+  <div id="boot">正在连接视觉识别…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
